@@ -524,7 +524,7 @@ function renderList(){
   }
 
   const mc = MAIN_COLLS[0];
-  view.appendChild(secHead(mc ? mc.label : '', num(MAIN_SURAHS.filter(e => e.n !== 0).length) + ' سورة', mc ? mc.short : '', true));
+  view.appendChild(secHead(mc ? mc.label : '', num(MAIN_SURAHS.filter(e => e.n !== 0).length) + ' سورة', '', true));
   const ul = document.createElement('ul'); ul.className = 'list';
   const intro = MAIN_SURAHS.find(e => e.n === 0);
   if (intro) ul.appendChild(surahRow(intro));
