@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خواطر الشعراوي · تفسير القرآن الكريم — ١١٤ سورة</title>
+<meta name="description" content="تفسير القرآن الكريم صوتياً: خواطر الشيخ محمد متولي الشعراوي، مع تفسير الشيخ مصطفى العدوي للسور التي لا توجد لها حلقات للشعراوي، مرتبة بالسور، تعمل دون اتصال.">
+<meta name="theme-color" content="#0e1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الشعراوي">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./favicon-32.png" sizes="32x32">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede5; --line:#e3e0d6;
+  --text:#1b2233; --muted:#6d7482; --accent:#3d4c7d; --accent-2:#a9683c;
+  --accent-soft:#e8eaf4; --on-accent:#ffffff; --shadow:0 8px 26px rgba(27,34,51,.10);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1220; --surface:#151b2b; --surface-2:#1c2334; --line:#28313f;
+    --text:#e7e9f1; --muted:#98a0b3; --accent:#a3b4ea; --accent-2:#d59a6d;
+    --accent-soft:#1e2638; --on-accent:#0e1220; --shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;
+  font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent; min-height:100dvh;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1180px;margin:0 auto;padding:12px 14px 10px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{flex:0 0 auto;width:34px;height:34px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.mark svg{display:block;width:100%;height:100%}
+.brand h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.1px;line-height:1.2}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.3}
+.brand .grow{flex:1 1 auto;min-width:0}
+#installBtn{
+  flex:0 0 auto;border:1px solid var(--line);border-radius:10px;padding:7px 12px;
+  font-size:12.5px;color:var(--accent);background:var(--surface);font-weight:600;
+}
+.searchrow{display:flex;gap:8px;margin-top:11px}
+#q{
+  flex:1 1 auto;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;font-size:15px;outline:none;
+}
+#q:focus{border-color:var(--accent)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none}
+.chips{display:flex;gap:7px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:6px 13px;font-size:13px;white-space:nowrap;
+}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(214px + env(safe-area-inset-bottom))}
+.grid{display:block}
+#view{scroll-margin-top:calc(var(--hdr,0px) + 8px)}
+.col-player{position:fixed;inset:auto 0 0 0;z-index:20}
+
+/* ---------- resume / storage ---------- */
+.resume{
+  display:flex;align-items:center;gap:10px;margin:13px 0 0;padding:11px 12px;
+  background:var(--accent-soft);border-radius:14px;
+}
+.resume .rtext{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.35}
+.resume .rtext b{display:block;font-size:14px;font-weight:600;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .rtext span{color:var(--muted)}
+.rbtn{flex:0 0 auto;background:var(--accent);color:var(--on-accent);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600}
+.rx{flex:0 0 auto;color:var(--muted);font-size:18px;padding:2px 4px;line-height:1}
+
+.store{
+  display:flex;align-items:center;gap:9px;margin:11px 0 0;font-size:12px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:12px;padding:8px 11px;flex-wrap:wrap;
+}
+.store b{color:var(--text);font-weight:600}
+.store .dot{width:3px;height:3px;border-radius:50%;background:var(--line)}
+
+/* ---------- list ---------- */
+.list{list-style:none;margin:10px 0 0;padding:0}
+.row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:11px;padding:12px 2px;text-align:right}
+.num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--muted);
+  font-size:12px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.name{flex:1 1 auto;min-width:0;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.current .name{color:var(--accent);font-weight:600}
+.row.current .num{background:var(--accent-soft);color:var(--accent)}
+.count{
+  flex:0 0 auto;font-size:11.5px;color:var(--muted);background:var(--surface-2);
+  border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;
+}
+.row.current .count{background:var(--accent-soft);color:var(--accent)}
+.eq{display:none;gap:2.5px;align-items:flex-end;height:13px;flex:0 0 auto}
+.row.current.playing .eq{display:flex}
+.eq i{display:block;width:2.5px;background:var(--accent);border-radius:1px;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(1){height:5px;animation-delay:-.2s}
+.eq i:nth-child(2){height:11px;animation-delay:-.5s}
+.eq i:nth-child(3){height:7px;animation-delay:-.8s}
+@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.eq i{animation:none}}
+
+/* detail view */
+.dhead{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
+.back{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.dhead h2{font-size:18px;margin:0;font-weight:700;flex:1 1 auto;min-width:0}
+.dhead .dmeta{font-size:11.5px;color:var(--muted);margin-top:1px}
+.ep .num{background:transparent;color:var(--muted);width:26px}
+.ep .name{font-size:15px}
+.ep .dur{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.iconbtn{
+  flex:0 0 auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);opacity:.75;font-size:16px;border-radius:10px;position:relative;
+}
+.iconbtn[aria-pressed="true"]{color:var(--accent-2);opacity:1}
+.iconbtn.on{color:var(--accent);opacity:1}
+.iconbtn svg{width:19px;height:19px;display:block}
+.iconbtn .ring{position:absolute;inset:6px;border-radius:50%;border:2px solid var(--accent);border-left-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--muted);padding:30px 0;font-size:13.5px}
+.sec-title{font-size:12px;color:var(--muted);margin:16px 0 2px;letter-spacing:.2px}
+.sec-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.sec-head h3{font-size:14.5px;margin:0;font-weight:700}
+.sec-head span{font-size:11.5px;color:var(--muted)}
+.sec-head .who{color:var(--accent-2);font-weight:600}
+.sec-note{font-size:12px;color:var(--muted);line-height:1.75;margin:8px 0 0;background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.sec-note b{color:var(--text);font-weight:600}
+.tag{display:inline-block;font-size:10px;line-height:1.6;border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:2px;background:var(--surface-2);color:var(--muted);font-weight:600;white-space:nowrap}
+.tag.other{background:rgba(169,104,60,.14);color:var(--accent-2)}
+@media (prefers-color-scheme: dark){.tag.other{background:rgba(213,154,109,.16)}}
+.total{font-size:11.5px;color:var(--muted);text-align:center;margin:16px 0 0}
+
+/* ---------- player ---------- */
+.player{
+  background:var(--surface);border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(20,26,40,.10);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: dark){.player{box-shadow:0 -8px 24px rgba(0,0,0,.5)}}
+.p-inner{max-width:1180px;margin:0 auto}
+.p-top{display:flex;align-items:center;gap:10px;min-width:0}
+.p-art{flex:0 0 auto;width:42px;height:42px;border-radius:11px;overflow:hidden;background:var(--surface-2)}
+.p-art svg{display:block;width:100%;height:100%}
+.p-txt{flex:1 1 auto;min-width:0}
+.p-title{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.p-meta{flex:0 0 auto;display:flex;gap:2px;align-items:center}
+.seekrow{display:flex;align-items:center;gap:9px;margin:8px 0 2px}
+.time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:34px;text-align:center}
+.seek{
+  flex:1 1 auto;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none;direction:rtl;
+}
+.seek .track{position:relative;width:100%;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+.seek .fill{position:absolute;inset:0 0 0 auto;width:0%;background:var(--accent);border-radius:2px}
+.seek .buf{position:absolute;inset:0 0 0 auto;width:0%;background:var(--line);border-radius:2px}
+.controls{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px}
+.cbtn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.cbtn svg{width:22px;height:22px;display:block}
+.cbtn.small svg{width:19px;height:19px}
+.cbtn:disabled{opacity:.32}
+.play{
+  width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.play svg{width:24px;height:24px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.tbtn{
+  display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:9px;padding:5px 9px;background:var(--surface);
+}
+.tbtn.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tbtn svg{width:14px;height:14px}
+.tbtn b{font-weight:600;color:inherit}
+.kbd{display:none;font-size:11px;color:var(--muted)}
+.pop{
+  position:absolute;bottom:calc(100% + 6px);left:12px;background:var(--surface);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:30;min-width:150px;
+}
+.pop button{display:block;width:100%;text-align:right;padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--text)}
+.pop button:hover{background:var(--surface-2)}
+.pop button.sel{color:var(--accent);font-weight:600}
+
+/* toast */
+.toast{
+  position:fixed;bottom:calc(220px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  background:var(--text);color:var(--bg);font-size:12.5px;padding:8px 14px;border-radius:999px;
+  z-index:60;box-shadow:var(--shadow);opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:.96}
+
+.credit{margin:22px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
+.credit a{border-bottom:1px dotted currentColor}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  .top{position:static;flex:0 0 auto}
+  .top-inner{padding:14px 22px 11px}
+  .brand h1{font-size:21px}
+  .wrap{flex:1 1 auto;min-height:0;width:100%;padding:0 22px 20px;display:flex;flex-direction:column}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:22px;flex:1 1 auto;min-height:0;margin-top:16px}
+  .col-main{min-height:0;overflow-y:auto;padding-inline-end:10px;scrollbar-width:thin}
+  .col-main::-webkit-scrollbar{width:8px}
+  .col-main::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .col-player{position:static;inset:auto;order:2;z-index:5;align-self:start}
+  .player{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+  .toast{bottom:40px}
+  .kbd{display:block}
+  .resume{margin-top:0}
+  .list{margin-top:6px}
+  .p-art{width:48px;height:48px}
+  #view{scroll-margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#232c49"/>
+          <path d="M18 50V28a14 14 0 0 1 28 0v22" fill="none" stroke="#c98a5e" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#f0e6d6"><rect x="26" y="33" width="3.4" height="9" rx="1.7"/><rect x="31.5" y="28" width="3.4" height="14" rx="1.7"/><rect x="37" y="31" width="3.4" height="11" rx="1.7"/></g>
+        </svg>
+      </span>
+      <div class="grow">
+        <h1>خواطر الشعراوي</h1>
+        <p>تفسير القرآن الكريم · الشيخ محمد متولي الشعراوي</p>
+      </div>
+      <button id="installBtn" hidden>تثبيت</button>
+    </div>
+    <div class="searchrow">
+      <label class="sr" for="q">ابحث في السور والحلقات</label>
+      <input id="q" type="search" placeholder="ابحث في السور والحلقات…" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="chips" role="group" aria-label="تصفية">
+      <button class="chip" data-view="all" aria-pressed="true">كل السور</button>
+      <button class="chip" data-view="fav" aria-pressed="false">المفضلة</button>
+      <button class="chip" data-view="saved" aria-pressed="false">المحفوظة</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="col-main">
+      <div id="resume"></div>
+      <div id="store" class="store" hidden></div>
+      <div id="view"></div>
+      <p class="credit">
+        الشيخ محمد متولي الشعراوي رحمه الله · الصوت من
+        <a href="https://archive.org/details/yusr-shaarawy-audio-tafseer" target="_blank" rel="noopener">أرشيف الإنترنت</a>
+        (مجموعة تفسير الشعراوي)، مرجع الفهرس <a href="https://elsharawy.com/" target="_blank" rel="noopener">ElSharawy.com</a>.
+        الحلقات تُبثّ كما هي دون إعادة استضافة.<br>
+        السور التي لا توجد لها حلقات للشيخ الشعراوي: تفسير الشيخ مصطفى العدوي · الصوت من
+        <a href="https://archive.org/details/0732almozzamel" target="_blank" rel="noopener">أرشيف الإنترنت</a>
+        (تفسير القرآن الكريم كاملاً)، مرجع الفهرس <a href="https://way2quran.com/ar/tafsir/series/adawy-tafsir-complete" target="_blank" rel="noopener">way2quran</a>.
+      </p>
+    </section>
+
+    <aside class="col-player">
+      <div class="player" id="player" aria-label="المشغّل">
+        <div class="p-inner">
+          <div class="p-top">
+            <span class="p-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#232c49"/>
+                <path d="M18 50V28a14 14 0 0 1 28 0v22" fill="none" stroke="#c98a5e" stroke-width="4" stroke-linecap="round"/>
+                <g fill="#f0e6d6"><rect x="26" y="33" width="3.4" height="9" rx="1.7"/><rect x="31.5" y="28" width="3.4" height="14" rx="1.7"/><rect x="37" y="31" width="3.4" height="11" rx="1.7"/></g>
+              </svg>
+            </span>
+            <div class="p-txt">
+              <div class="p-title" id="pTitle">اختر حلقة للبدء</div>
+              <div class="p-sub" id="pSub">خواطر تفسير القرآن الكريم</div>
+            </div>
+            <div class="p-meta">
+              <button class="iconbtn" id="pFav" aria-pressed="false" aria-label="أضف إلى المفضلة" disabled>&#9825;</button>
+              <button class="iconbtn" id="pDl" aria-label="حفظ الحلقة على الجهاز" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></button>
+            </div>
+          </div>
+
+          <div class="seekrow">
+            <span class="time" id="tCur">٠:٠٠</span>
+            <div class="seek" id="seek" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="track"><div class="buf" id="buf"></div><div class="fill" id="fill"></div></div>
+            </div>
+            <span class="time" id="tDur">٠:٠٠</span>
+          </div>
+
+          <div class="controls">
+            <button class="cbtn small" id="prev" aria-label="الحلقة السابقة" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h2v12H7zM19 6v12l-9-6z"/></svg>
+            </button>
+            <button class="cbtn small" id="back15" aria-label="رجوع ١٥ ثانية" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 2 8"/><path d="M4 5v5h5"/><text x="12" y="16" font-size="7.5" fill="currentColor" stroke="none" text-anchor="middle">15</text></svg>
+            </button>
+            <button class="play" id="play" aria-label="تشغيل" disabled>
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="cbtn small" id="fwd15" aria-label="تقدّم ١٥ ثانية" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 10a8 8 0 1 0-2 8"/><path d="M20 5v5h-5"/><text x="12" y="16" font-size="7.5" fill="currentColor" stroke="none" text-anchor="middle">15</text></svg>
+            </button>
+            <button class="cbtn small" id="next" aria-label="الحلقة التالية" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 6h2v12h-2zM5 6l9 6-9 6z"/></svg>
+            </button>
+          </div>
+
+          <div class="tools">
+            <button class="tbtn" id="speed" aria-label="سرعة التشغيل"><b>١×</b></button>
+            <button class="tbtn" id="sleep" aria-label="مؤقت النوم">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 7v5l3 2"/><path d="M17 17h4M19 15v4" stroke-linecap="round"/></svg>
+              <span id="sleepLabel">نوم</span>
+            </button>
+            <span class="kbd">مسافة: تشغيل · ← →: تقديم · Shift+← →: حلقة</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+
+<script src="./data.js"></script>
+<script src="./data-adawy.js"></script>
+<script>
+(function(){
+"use strict";
+const A = document.getElementById('audio');
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const num = n => String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]);
+const mmss = s => { s = Math.max(0, Math.floor(s||0)); const m = Math.floor(s/60); return num(m) + ':' + num(String(s%60).padStart(2,'0')); };
+const hhmm = s => { s = Math.max(0, Math.floor(s||0)); const h = Math.floor(s/3600), m = Math.round((s%3600)/60); if (!h) return num(m) + ' د'; return m ? num(h) + ' س ' + num(m) + ' د' : num(h) + ' س'; };
+const gb = b => { if (b >= 1e9) return num((b/1e9).toFixed(1)) + ' ج.ب'; if (b >= 1e6) return num(Math.round(b/1e6)) + ' م.ب'; return num(Math.round(b/1e3)) + ' ك.ب'; };
+const $ = id => document.getElementById(id);
+
+/* ---------- collections (one per scholar) ---------- */
+const COLLS = [];
+function addColl(raw, meta){
+  if (!raw || !raw.surahs || !raw.surahs.length) return;
+  raw.key = meta.key; raw.short = meta.short; raw.label = meta.label;
+  raw.role = meta.role; raw.note = meta.note || '';
+  COLLS.push(raw);
+}
+addColl(window.SHARAWY, {key:'sharawy', short:'الشعراوي', label:'خواطر الشيخ محمد متولي الشعراوي', role:'main'});
+addColl(window.ADAWY, {
+  key:'adawy', short:'العدوي', label:'تفسير الشيخ مصطفى العدوي', role:'gap',
+  note:'لا توجد تسجيلات صوتية للشيخ الشعراوي لهذه السورة في الأرشيف المتاح، فالتفسير هنا بصوت الشيخ مصطفى العدوي، وهو قسم منفصل عن حلقات الشعراوي.'
+});
+
+/* ---------- data index ---------- */
+const ALL = [];
+const BY_ID = {};
+const SURAHS = [];
+const SMAP = {};
+function surahEntry(n, name, ayahs, rev){
+  let e = SMAP[n];
+  if (!e){ e = SMAP[n] = {n:n, name:name, ayahs:ayahs, rev:rev, groups:[]}; SURAHS.push(e); }
+  return e;
+}
+COLLS.forEach(c => c.surahs.forEach(s => {
+  const e = surahEntry(s.n, s.name, s.ayahs, s.rev);
+  e.groups.push({coll:c, surah:s});
+  s.eps.forEach((ep, i) => {
+    ep.base = c.base; ep.coll = c.key; ep.short = c.short; ep.ix = i + 1;
+    const it = {ep:ep, s:s, coll:c, ix:i + 1, count:s.eps.length};
+    ALL.push(it); BY_ID[ep.id] = it;
+  });
+}));
+SURAHS.sort((a,b) => a.n - b.n);
+ALL.sort((a,b) => (a.s.n - b.s.n) || (a.ix - b.ix));
+const MAIN_SURAHS = SURAHS.filter(e => e.groups.some(g => g.coll.role === 'main'));
+const GAP_SURAHS  = SURAHS.filter(e => !e.groups.some(g => g.coll.role === 'main'));
+const GAP_COLLS = COLLS.filter(c => c.role === 'gap');
+const TOTAL = ALL.length;
+const TOTAL_SEC = ALL.reduce((a,x) => a + x.ep.d, 0);
+
+/* ---------- storage helpers ---------- */
+const K = { fav:'sharawy.fav', pos:'sharawy.pos', spd:'sharawy.speed', sleep:'sharawy.sleep', dl:'sharawy.dl' };
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+
+const AUDIO_CACHE = 'sharawy-audio-v1';
+const state = {
+  view:'all', q:'', open:null, ep:null, surah:null, coll:null,
+  favs:new Set(lsGet(K.fav, [])),
+  saved:new Set(Object.keys(lsGet(K.dl, {}))),
+  savedSize: lsGet(K.dl, {}),
+  speed: lsGet(K.spd, 1),
+  sleepMin: null, sleepEnds: 0,
+  downloading: new Map(), // id -> 0..1
+  persist: false
+};
+const audioURL = ep => ep.base + encodeURIComponent(ep.f);
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600); }
+
+/* ---------- icons ---------- */
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>'
+};
+
+/* ---------- rendering: main view ---------- */
+const view = $('view');
+
+function epRow(it, opts){
+  opts = opts || {};
+  const ep = it.ep, s = it.s, c = it.coll;
+  const cur = state.ep && state.ep.id === ep.id;
+  const li = document.createElement('li');
+  li.className = 'row ep' + (cur ? ' current' : '') + (cur && !A.paused ? ' playing' : '');
+  const isFav = state.favs.has(ep.id);
+  const saved = state.saved.has(ep.id);
+  const dlp = state.downloading.get(ep.id);
+  li.innerHTML =
+    '<button class="row-main" data-act="play" data-id="' + ep.id + '">' +
+      '<span class="num">' + (cur ? '<span class="eq"><i></i><i></i><i></i></span>' : num(it.ix)) + '</span>' +
+      '<span class="name">' + (opts.showSurah ? '<span style="color:var(--muted);font-size:11.5px;display:block">' + s.name + '</span>' : '') + ep.t +
+        '<span class="tag' + (c.role === 'gap' ? ' other' : '') + '">' + c.short + '</span></span>' +
+      '<span class="dur">' + mmss(ep.d) + '</span>' +
+    '</button>' +
+    '<button class="iconbtn" data-act="fav" data-id="' + ep.id + '" aria-pressed="' + isFav + '" aria-label="مفضلة">' + (isFav ? '&#9829;' : '&#9825;') + '</button>' +
+    '<button class="iconbtn' + (saved ? ' on' : '') + '" data-act="dl" data-id="' + ep.id + '" aria-label="' + (saved ? 'إزالة الحفظ' : 'حفظ الحلقة') + '">' +
+      (dlp != null && dlp < 1 ? '<span class="ring"></span>' : saved ? ICON.check : ICON.dl) +
+    '</button>';
+  return li;
+}
+
+function surahRow(e){
+  const g = e.groups[0], s = g.surah, c = g.coll;
+  const li = document.createElement('li');
+  const curS = state.ep && state.coll && state.coll.key === c.key && state.surah && state.surah.n === s.n;
+  li.className = 'row' + (curS ? ' current' : '') + (curS && !A.paused ? ' playing' : '');
+  const metaBits = [];
+  if (s.n !== 0) metaBits.push(s.rev, num(s.ayahs) + ' آية');
+  const savedN = s.eps.filter(ep => state.saved.has(ep.id)).length;
+  if (savedN) metaBits.push(num(savedN) + ' محفوظة');
+  li.innerHTML =
+    '<button class="row-main" data-act="open" data-n="' + s.n + '">' +
+      '<span class="num">' + (s.n === 0 ? '★' : num(s.n)) + '</span>' +
+      '<span class="name">' + s.name +
+        '<span class="tag' + (c.role === 'gap' ? ' other' : '') + '">' + c.short + '</span>' +
+        '<span class="meta">' + metaBits.join(' · ') + '</span></span>' +
+      (curS ? '<span class="eq"><i></i><i></i><i></i></span>' : '') +
+      '<span class="count">' + num(s.eps.length) + ' حلقة</span>' +
+    '</button>';
+  return li;
+}
+
+function secHead(title, sub, who){
+  const h = document.createElement('div'); h.className = 'sec-head';
+  h.innerHTML = '<h3>' + title + '</h3>' + (who ? '<span class="who">' + who + '</span>' : '') + '<span>' + sub + '</span>';
+  return h;
+}
+
+function renderList(){
+  view.innerHTML = '';
+  const q = state.q.trim();
+
+  if (q){
+    const surahHits = SURAHS.filter(e => e.name.includes(q) || (e.n && num(e.n) === q));
+    const epHits = ALL.filter(it => it.ep.t.includes(q) || it.coll.short.includes(q) || it.coll.sheikh.includes(q));
+    if (!surahHits.length && !epHits.length){ view.innerHTML = '<p class="empty">لا نتائج لـ «' + q + '»</p>'; return; }
+    if (surahHits.length){
+      const h = document.createElement('p'); h.className = 'sec-title'; h.textContent = 'السور (' + num(surahHits.length) + ')'; view.appendChild(h);
+      const ul = document.createElement('ul'); ul.className = 'list';
+      surahHits.slice(0, 40).forEach(s => ul.appendChild(surahRow(s)));
+      view.appendChild(ul);
+    }
+    if (epHits.length){
+      const h = document.createElement('p'); h.className = 'sec-title'; h.textContent = 'الحلقات (' + num(epHits.length) + ')'; view.appendChild(h);
+      const ul = document.createElement('ul'); ul.className = 'list';
+      epHits.slice(0, 120).forEach(it => ul.appendChild(epRow(it, {showSurah:true})));
+      view.appendChild(ul);
+      if (epHits.length > 120){ const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'تظهر أول ١٢٠ حلقة — جرّب بحثاً أدق'; view.appendChild(p); }
+    }
+    return;
+  }
+
+  if (state.view === 'fav' || state.view === 'saved'){
+    const list = ALL.filter(it => state.view === 'fav' ? state.favs.has(it.ep.id) : state.saved.has(it.ep.id));
+    if (!list.length){
+      view.innerHTML = '<p class="empty">' + (state.view === 'fav' ? 'لا مفضلة بعد — اضغط ♡ بجانب أي حلقة' : 'لا حلقات محفوظة بعد — كل حلقة تُشغّلها تُحفظ تلقائياً') + '</p>';
+      return;
+    }
+    const h = document.createElement('p'); h.className = 'sec-title';
+    h.textContent = (state.view === 'fav' ? 'المفضلة' : 'المحفوظة على الجهاز') + ' (' + num(list.length) + ')';
+    view.appendChild(h);
+    const ul = document.createElement('ul'); ul.className = 'list';
+    list.forEach(it => ul.appendChild(epRow(it, {showSurah:true})));
+    view.appendChild(ul);
+    return;
+  }
+
+  const ul = document.createElement('ul'); ul.className = 'list';
+  const intro = MAIN_SURAHS.find(e => e.n === 0);
+  if (intro) ul.appendChild(surahRow(intro));
+  MAIN_SURAHS.filter(e => e.n !== 0).forEach(e => ul.appendChild(surahRow(e)));
+  view.appendChild(ul);
+
+  if (GAP_SURAHS.length){
+    const gc = GAP_COLLS[0];
+    view.appendChild(secHead(gc ? gc.label : 'تفسير آخر', num(GAP_SURAHS.length) + ' سورة'));
+    const note = document.createElement('p'); note.className = 'sec-note';
+    note.innerHTML = '<b>هذه السور لا توجد لها حلقات صوتية للشيخ محمد متولي الشعراوي</b> في الأرشيف المتاح، فأُضيف تفسيرها بصوت ' +
+      (gc ? gc.sheikh : 'عالم آخر') + ' في قسم منفصل تماماً عن حلقات الشعراوي. وسم كل سورة وكل حلقة يوضّح صاحبها.';
+    view.appendChild(note);
+    const ul2 = document.createElement('ul'); ul2.className = 'list';
+    GAP_SURAHS.forEach(e => ul2.appendChild(surahRow(e)));
+    view.appendChild(ul2);
+  }
+
+  const tot = document.createElement('p'); tot.className = 'total';
+  tot.textContent = 'المجموع: ' + num(SURAHS.filter(e => e.n !== 0).length) + ' سورة · ' + num(TOTAL) + ' حلقة · ' + hhmm(TOTAL_SEC);
+  view.appendChild(tot);
+}
+
+function renderDetail(n, scroll){
+  const e = SMAP[n];
+  if (!e){ state.open = null; renderList(); return; }
+  state.open = n;
+  view.innerHTML = '';
+  const epsN = e.groups.reduce((a,g) => a + g.surah.eps.length, 0);
+  const secs = e.groups.reduce((a,g) => a + g.surah.eps.reduce((x,ep) => x + ep.d, 0), 0);
+  const head = document.createElement('div'); head.className = 'dhead';
+  head.innerHTML =
+    '<button class="back" data-act="back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>' +
+    '<div><h2>' + e.name + '</h2><div class="dmeta">' +
+      (e.n === 0 ? 'مقدمة الخواطر' : e.rev + ' · ' + num(e.ayahs) + ' آية') +
+      ' · ' + num(epsN) + ' حلقة · ' + hhmm(secs) + '</div></div>';
+  view.appendChild(head);
+
+  e.groups.forEach(g => {
+    const c = g.coll;
+    view.appendChild(secHead(c.label, num(g.surah.eps.length) + ' حلقة', c.short));
+    if (c.role === 'gap' && c.note){
+      const note = document.createElement('p'); note.className = 'sec-note'; note.textContent = c.note;
+      view.appendChild(note);
+    }
+    const ul = document.createElement('ul'); ul.className = 'list';
+    g.surah.eps.forEach(ep => ul.appendChild(epRow(BY_ID[ep.id])));
+    view.appendChild(ul);
+  });
+  if (scroll) view.scrollIntoView({block:'start'});
+}
+
+/* ---------- resume + storage ---------- */
+function renderResume(){
+  const box = $('resume');
+  const pos = lsGet(K.pos, null);
+  if (!pos || !BY_ID[pos.id] || pos.sec < 5){ box.innerHTML = ''; return; }
+  const it = BY_ID[pos.id];
+  box.innerHTML =
+    '<div class="resume"><div class="rtext">' +
+      '<b>' + it.s.name + ' — ' + it.ep.t + '</b>' +
+      '<span>توقفت عند ' + mmss(pos.sec) + '</span></div>' +
+      '<button class="rbtn" data-act="resume">متابعة</button>' +
+      '<button class="rx" data-act="clearpos" aria-label="إزالة">✕</button>' +
+    '</div>';
+}
+
+async function renderStore(){
+  const box = $('store');
+  const n = state.saved.size;
+  const bytes = Object.values(state.savedSize).reduce((a,b) => a + b, 0);
+  if (!n && !state.persist){ box.hidden = true; return; }
+  box.hidden = false;
+  let quotaTxt = '';
+  try {
+    const est = await navigator.storage.estimate();
+    if (est.quota) quotaTxt = ' من ' + gb(est.quota) + ' متاحة';
+  } catch(e){}
+  box.innerHTML =
+    '<span>المحفوظات: <b>' + num(n) + ' حلقة</b> · <b>' + gb(bytes) + '</b>' + quotaTxt + '</span>' +
+    '<span class="dot"></span><span>' + (state.persist ? 'التخزين دائم' : 'التخزين مؤقت') + '</span>';
+}
+
+/* ---------- player ---------- */
+const el = {
+  title:$('pTitle'), sub:$('pSub'), play:$('play'), playIcon:$('playIcon'),
+  prev:$('prev'), next:$('next'), back15:$('back15'), fwd15:$('fwd15'),
+  fill:$('fill'), buf:$('buf'), seek:$('seek'), tCur:$('tCur'), tDur:$('tDur'),
+  fav:$('pFav'), dl:$('pDl'), speed:$('speed'), sleep:$('sleep'), sleepLabel:$('sleepLabel')
+};
+
+let objURL = null;
+function setSrc(src){
+  if (objURL){ URL.revokeObjectURL(objURL); objURL = null; }
+  A.src = src;
+}
+
+async function playEp(id, startAt){
+  const it = BY_ID[id];
+  if (!it) return;
+  state.ep = it.ep; state.surah = it.s; state.coll = it.coll;
+  const url = audioURL(it.ep);
+  let src = url, fresh = null;
+  try {
+    const cached = await caches.match(url);
+    if (cached) fresh = URL.createObjectURL(await cached.blob());
+  } catch(e){}
+  if (fresh) src = fresh;
+  A.playbackRate = state.speed;
+  setSrc(src);          /* setSrc revokes the previous object URL */
+  objURL = fresh;       /* keep the new one alive until the next switch */
+  const seek = () => { try { A.currentTime = startAt || 0; } catch(e){} };
+  if (A.readyState >= 1) seek(); else A.addEventListener('loadedmetadata', seek, {once:true});
+  try { await A.play(); } catch(e){ toast('تعذّر التشغيل — تحقّق من الاتصال'); }
+  updateNowPlaying();
+  renderView();
+  maybeAutoSave(it.ep);
+}
+
+function updateNowPlaying(){
+  const it = state.ep ? BY_ID[state.ep.id] : null;
+  if (!it) return;
+  el.title.textContent = it.ep.t;
+  el.sub.textContent = (it.s.n === 0 ? 'مقدمة الخواطر' : 'سورة ' + it.s.name) + ' · ' + it.coll.label +
+    (it.s.n === 0 ? '' : ' · حلقة ' + num(it.ix) + ' من ' + num(it.count));
+  el.play.disabled = el.prev.disabled = el.next.disabled = el.back15.disabled = el.fwd15.disabled = el.fav.disabled = el.dl.disabled = false;
+  el.fav.setAttribute('aria-pressed', state.favs.has(it.ep.id));
+  el.fav.innerHTML = state.favs.has(it.ep.id) ? '&#9829;' : '&#9825;';
+  updateDlBtn(it.ep);
+  document.title = it.ep.t + ' · ' + it.s.name + ' — ' + it.coll.short;
+  if ('mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: it.ep.t,
+      artist: it.coll.sheikh,
+      album: it.coll.label + ' · سورة ' + it.s.name,
+      artwork: [
+        {src:'./icon-192.png', sizes:'192x192', type:'image/png'},
+        {src:'./icon-512.png', sizes:'512x512', type:'image/png'}
+      ]
+    });
+  }
+  renderResume();
+}
+
+function updateDlBtn(ep){
+  if (!ep) return;
+  const saved = state.saved.has(ep.id);
+  const p = state.downloading.get(ep.id);
+  el.dl.innerHTML = (p != null && p < 1) ? '<span class="ring"></span>' : saved ? ICON.check : ICON.dl;
+  el.dl.classList.toggle('on', saved);
+  el.dl.setAttribute('aria-label', saved ? 'إزالة الحفظ' : 'حفظ الحلقة على الجهاز');
+}
+
+function renderView(){
+  if (state.q.trim()) renderList();
+  else if (state.open != null) renderDetail(state.open, false);
+  else renderList();
+}
+
+/* progress */
+function setProgress(){
+  const d = A.duration || (state.ep ? state.ep.d : 0) || 0;
+  const c = A.currentTime || 0;
+  const pct = d ? Math.min(100, c / d * 100) : 0;
+  el.fill.style.width = pct + '%';
+  el.tCur.textContent = mmss(c);
+  el.tDur.textContent = mmss(d);
+  el.seek.setAttribute('aria-valuenow', Math.round(pct));
+  try {
+    if (A.buffered.length) el.buf.style.width = Math.min(100, A.buffered.end(A.buffered.length-1) / (d||1) * 100) + '%';
+  } catch(e){}
+}
+A.addEventListener('timeupdate', () => {
+  setProgress();
+  if (!A.paused && state.ep){
+    const now = Date.now();
+    if (now - (A._lastSave || 0) > 4000){
+      A._lastSave = now;
+      lsSet(K.pos, {id: state.ep.id, sec: Math.floor(A.currentTime), ts: now});
+    }
+  }
+});
+A.addEventListener('loadedmetadata', setProgress);
+A.addEventListener('progress', setProgress);
+A.addEventListener('play', () => { el.playIcon.innerHTML = ICON.pause; el.play.setAttribute('aria-label','إيقاف مؤقت'); document.querySelectorAll('.row.current').forEach(r=>r.classList.add('playing')); });
+A.addEventListener('pause', () => { el.playIcon.innerHTML = ICON.play; el.play.setAttribute('aria-label','تشغيل'); document.querySelectorAll('.row.current').forEach(r=>r.classList.remove('playing')); if (state.ep) lsSet(K.pos, {id: state.ep.id, sec: Math.floor(A.currentTime), ts: Date.now()}); });
+A.addEventListener('ended', () => {
+  if (state.sleepMin === -1){ setSleep(null); toast('انتهت الحلقة — مؤقت النوم'); return; }
+  if (state.ep) lsSet(K.pos, {id: state.ep.id, sec: 0, ts: Date.now()});
+  const nxt = nextId(state.ep && state.ep.id, 1);
+  if (nxt) playEp(nxt, 0); else toast('انتهت آخر حلقة');
+});
+
+/* seek bar */
+function seekToFraction(f){
+  const d = A.duration || (state.ep ? state.ep.d : 0);
+  if (!d) return;
+  A.currentTime = Math.max(0, Math.min(d - 0.4, f * d));
+  setProgress();
+}
+(function bindSeek(){
+  let drag = false;
+  const frac = ev => {
+    const r = el.seek.getBoundingClientRect();
+    const cx = (ev.clientX != null ? ev.clientX : ev.touches[0].clientX);
+    return Math.max(0, Math.min(1, (r.right - cx) / r.width));   /* RTL: fills right to left */
+  };
+  el.seek.addEventListener('pointerdown', e => { drag = true; el.seek.setPointerCapture(e.pointerId); el.fill.style.width = (frac(e)*100)+'%'; });
+  el.seek.addEventListener('pointermove', e => { if (drag){ const f = frac(e); el.fill.style.width = (f*100)+'%'; el.tCur.textContent = mmss(f * (A.duration||0)); } });
+  el.seek.addEventListener('pointerup', e => { if (!drag) return; drag = false; seekToFraction(frac(e)); });
+  el.seek.addEventListener('pointercancel', () => { drag = false; });
+  el.seek.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight'){ A.currentTime += 5; e.preventDefault(); }
+    if (e.key === 'ArrowLeft'){ A.currentTime -= 5; e.preventDefault(); }
+  });
+})();
+
+/* controls */
+function nextId(id, dir){
+  const i = ALL.findIndex(x => x.ep.id === id);
+  if (i < 0) return null;
+  const j = i + dir;
+  return ALL[j] ? ALL[j].ep.id : null;
+}
+el.play.onclick = () => {
+  if (!state.ep){ const it = BY_ID[lsGet(K.pos,{}).id] || ALL[0]; playEp(it.ep.id, 0); return; }
+  if (A.paused) A.play().catch(()=>{}); else A.pause();
+};
+el.prev.onclick = () => { const id = nextId(state.ep && state.ep.id, -1); if (id) playEp(id, 0); };
+el.next.onclick = () => { const id = nextId(state.ep && state.ep.id, 1); if (id) playEp(id, 0); };
+el.back15.onclick = () => { A.currentTime = Math.max(0, A.currentTime - 15); };
+el.fwd15.onclick = () => { A.currentTime = Math.min(A.duration || 1e9, A.currentTime + 15); };
+el.fav.onclick = () => { if (state.ep) toggleFav(state.ep.id); };
+
+/* speed */
+const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
+function applySpeed(sp){
+  state.speed = sp; A.playbackRate = sp; lsSet(K.spd, sp);
+  el.speed.innerHTML = '<b>' + num(sp) + '×</b>';
+  el.speed.classList.toggle('on', sp !== 1);
+}
+el.speed.onclick = () => { const i = SPEEDS.indexOf(state.speed); applySpeed(SPEEDS[(i + 1) % SPEEDS.length]); };
+
+/* sleep timer */
+function setSleep(minutes){
+  state.sleepMin = minutes;
+  clearTimeout(state._sleepT); clearInterval(state._sleepTick);
+  if (!minutes){ el.sleepLabel.textContent = 'نوم'; el.sleep.classList.remove('on'); return; }
+  if (minutes === -1){ // end of episode
+    el.sleepLabel.textContent = 'نهاية الحلقة'; el.sleep.classList.add('on'); return;
+  }
+  state.sleepEnds = Date.now() + minutes * 60000;
+  el.sleep.classList.add('on');
+  const tick = () => {
+    const left = state.sleepEnds - Date.now();
+    if (left <= 0){ clearInterval(state._sleepTick); A.pause(); setSleep(null); toast('توقف التشغيل — مؤقت النوم'); return; }
+    el.sleepLabel.textContent = num(Math.ceil(left/60000)) + ' د';
+  };
+  tick(); state._sleepTick = setInterval(tick, 15000);
+}
+el.sleep.onclick = e => {
+  e.stopPropagation();
+  const old = document.querySelector('.pop'); if (old){ old.remove(); return; }
+  const pop = document.createElement('div'); pop.className = 'pop';
+  const opts = [[15,'١٥ دقيقة'],[30,'٣٠ دقيقة'],[45,'٤٥ دقيقة'],[60,'ساعة'],[-1,'نهاية الحلقة'],[0,'إيقاف المؤقت']];
+  opts.forEach(([v,label]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    if ((state.sleepMin === v) || (v === 0 && !state.sleepMin)) b.className = 'sel';
+    b.onclick = ev => { ev.stopPropagation(); pop.remove(); setSleep(v || null); };
+    pop.appendChild(b);
+  });
+  el.sleep.parentElement.style.position = 'relative';
+  el.sleep.parentElement.appendChild(pop);
+};
+document.addEventListener('click', e => {
+  const pop = document.querySelector('.pop');
+  if (pop && !pop.contains(e.target) && e.target !== el.sleep) pop.remove();
+});
+
+/* favourites */
+function toggleFav(id){
+  if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+  lsSet(K.fav, [...state.favs]);
+  updateNowPlaying(); renderView(); renderResume();
+}
+
+/* ---------- downloads ---------- */
+async function ensurePersist(){
+  if (state.persist) return;
+  try {
+    if (navigator.storage && navigator.storage.persist){
+      state.persist = await navigator.storage.persist();
+      renderStore();
+    }
+  } catch(e){}
+}
+
+let dlChain = Promise.resolve();
+function saveEp(ep, opts){
+  opts = opts || {};
+  if (state.saved.has(ep.id) || state.downloading.has(ep.id)) return Promise.resolve();
+  const url = audioURL(ep);
+  state.downloading.set(ep.id, 0);
+  if (state.ep && state.ep.id === ep.id) updateDlBtn(ep);
+  renderView();
+  dlChain = dlChain.then(async () => {
+    try {
+      const res = await fetch(url, {mode:'cors'});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const total = +(res.headers.get('content-length') || ep.s || 0);
+      const reader = res.body.getReader();
+      const chunks = []; let got = 0;
+      for (;;){
+        const {done, value} = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        const p = total ? Math.min(0.99, got / total) : 0;
+        state.downloading.set(ep.id, p);
+        if (state.ep && state.ep.id === ep.id) updateDlBtn(ep);
+      }
+      const blob = new Blob(chunks, {type:'audio/mpeg'});
+      const cache = await caches.open(AUDIO_CACHE);
+      await cache.put(url, new Response(blob, {headers:{'Content-Type':'audio/mpeg','Content-Length':String(blob.size)}}));
+      state.saved.add(ep.id);
+      state.savedSize[ep.id] = blob.size;
+      lsSet(K.dl, state.savedSize);
+      state.downloading.delete(ep.id);
+      if (state.ep && state.ep.id === ep.id) updateDlBtn(ep);
+      if (!opts.silent) toast('حُفظت الحلقة على الجهاز');
+      renderView(); renderStore();
+    } catch(err){
+      state.downloading.delete(ep.id);
+      if (state.ep && state.ep.id === ep.id) updateDlBtn(ep);
+      renderView();
+      if (!opts.silent) toast('تعذّر الحفظ — تحقّق من الاتصال');
+    }
+  });
+  return dlChain;
+}
+
+function maybeAutoSave(ep){
+  if (state.saved.has(ep.id) || state.downloading.has(ep.id)) return;
+  ensurePersist();
+  saveEp(ep, {silent:true}).then(()=>{ if (state.saved.has(ep.id) && (state._autoToasts = (state._autoToasts||0)+1) <= 2) toast('تُحفظ الحلقة تلقائياً للاستماع دون اتصال'); });
+}
+
+async function removeEp(ep){
+  const url = audioURL(ep);
+  try { const c = await caches.open(AUDIO_CACHE); await c.delete(url); } catch(e){}
+  state.saved.delete(ep.id); delete state.savedSize[ep.id];
+  lsSet(K.dl, state.savedSize);
+  updateDlBtn(ep); renderView(); renderStore();
+  toast('أُزيلت من المحفوظات');
+}
+
+/* reconcile saved list with the actual cache */
+async function reconcile(){
+  try {
+    const c = await caches.open(AUDIO_CACHE);
+    const keys = await c.keys();
+    const urls = new Set(keys.map(r => r.url));
+    let changed = false;
+    for (const id of [...state.saved]){
+      const it = BY_ID[id];
+      if (!it || !urls.has(audioURL(it.ep))){ state.saved.delete(id); delete state.savedSize[id]; changed = true; }
+    }
+    if (changed) lsSet(K.dl, state.savedSize);
+    if (navigator.storage && navigator.storage.persisted) state.persist = await navigator.storage.persisted();
+  } catch(e){}
+  renderStore();
+}
+
+/* ---------- event delegation ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+  if (act === 'play'){
+    const id = t.dataset.id;
+    if (state.ep && state.ep.id === id){ if (A.paused) A.play().catch(()=>{}); else A.pause(); return; }
+    const pos = lsGet(K.pos, null);
+    playEp(id, (pos && pos.id === id) ? pos.sec : 0);
+  }
+  else if (act === 'fav') toggleFav(t.dataset.id);
+  else if (act === 'dl'){ const it = BY_ID[t.dataset.id]; if (!it) return; if (state.saved.has(it.ep.id)) removeEp(it.ep); else saveEp(it.ep); }
+  else if (act === 'open'){ state.open = +t.dataset.n; renderDetail(state.open, true); }
+  else if (act === 'back'){ state.open = null; renderList(); }
+  else if (act === 'resume'){ const pos = lsGet(K.pos, null); if (pos && BY_ID[pos.id]) playEp(pos.id, pos.sec); }
+  else if (act === 'clearpos'){ localStorage.removeItem(K.pos); renderResume(); }
+});
+
+$('q').addEventListener('input', e => { state.q = e.target.value; state.open = null; renderList(); });
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+  state.view = c.dataset.view; state.q = ''; $('q').value = ''; state.open = null; renderList();
+}));
+
+/* keyboard (desktop) */
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === ' ' || k === 'k' || k === 'K'){ e.preventDefault(); el.play.click(); }
+  else if (k === 'ArrowRight'){ e.preventDefault(); if (e.shiftKey) el.next.click(); else A.currentTime += 10; }
+  else if (k === 'ArrowLeft'){ e.preventDefault(); if (e.shiftKey) el.prev.click(); else A.currentTime -= 10; }
+  else if (k === 'j' || k === 'J'){ A.currentTime -= 10; }
+  else if (k === 'l' || k === 'L'){ A.currentTime += 10; }
+  else if (k === 'n' || k === 'N'){ el.next.click(); }
+  else if (k === 'p' || k === 'P'){ el.prev.click(); }
+  else if (k === 'f' || k === 'F'){ el.fav.click(); }
+});
+
+/* media session */
+if ('mediaSession' in navigator){
+  const ms = navigator.mediaSession;
+  const safe = fn => (...a) => { try { fn(...a); } catch(e){} };
+  ms.setActionHandler('play', safe(() => A.play()));
+  ms.setActionHandler('pause', safe(() => A.pause()));
+  ms.setActionHandler('previoustrack', safe(() => el.prev.click()));
+  ms.setActionHandler('nexttrack', safe(() => el.next.click()));
+  ms.setActionHandler('seekbackward', safe(d => { A.currentTime -= (d.seekOffset || 15); }));
+  ms.setActionHandler('seekforward', safe(d => { A.currentTime += (d.seekOffset || 15); }));
+  ms.setActionHandler('seekto', safe(d => { if (d.seekTime != null) A.currentTime = d.seekTime; }));
+}
+
+/* install */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
+$('installBtn').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true;
+};
+
+/* save position on exit */
+window.addEventListener('pagehide', () => { if (state.ep && A.currentTime > 0) lsSet(K.pos, {id: state.ep.id, sec: Math.floor(A.currentTime), ts: Date.now()}); });
+
+/* header height -> sticky offsets */
+(function measureHeader(){
+  const top = document.querySelector('.top');
+  const set = () => document.documentElement.style.setProperty('--hdr', top.offsetHeight + 'px');
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(top);
+  window.addEventListener('resize', set);
+})();
+
+/* boot */
+applySpeed(state.speed);
+renderList();
+renderResume();
+reconcile();
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+})();
+</script>
+</body>
+</html>
