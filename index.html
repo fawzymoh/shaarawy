@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>خواطر الشعراوي · تفسير القرآن الكريم</title>
-<meta name="description" content="جميع حلقات خواطر الشيخ محمد متولي الشعراوي في تفسير القرآن الكريم، صوتياً، مرتبة بالسور، تعمل دون اتصال.">
+<title>خواطر الشعراوي · تفسير القرآن الكريم — ١١٤ سورة</title>
+<meta name="description" content="تفسير القرآن الكريم صوتياً: خواطر الشيخ محمد متولي الشعراوي، مع تفسير الشيخ مصطفى العدوي للسور التي لا توجد لها حلقات للشعراوي، مرتبة بالسور، تعمل دون اتصال.">
 <meta name="theme-color" content="#0e1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -141,6 +141,16 @@ a{color:var(--accent);text-decoration:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .empty{text-align:center;color:var(--muted);padding:30px 0;font-size:13.5px}
 .sec-title{font-size:12px;color:var(--muted);margin:16px 0 2px;letter-spacing:.2px}
+.sec-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.sec-head h3{font-size:14.5px;margin:0;font-weight:700}
+.sec-head span{font-size:11.5px;color:var(--muted)}
+.sec-head .who{color:var(--accent-2);font-weight:600}
+.sec-note{font-size:12px;color:var(--muted);line-height:1.75;margin:8px 0 0;background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.sec-note b{color:var(--text);font-weight:600}
+.tag{display:inline-block;font-size:10px;line-height:1.6;border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:2px;background:var(--surface-2);color:var(--muted);font-weight:600;white-space:nowrap}
+.tag.other{background:rgba(169,104,60,.14);color:var(--accent-2)}
+@media (prefers-color-scheme: dark){.tag.other{background:rgba(213,154,109,.16)}}
+.total{font-size:11.5px;color:var(--muted);text-align:center;margin:16px 0 0}
 
 /* ---------- player ---------- */
 .player{
@@ -264,7 +274,10 @@ a{color:var(--accent);text-decoration:none}
         الشيخ محمد متولي الشعراوي رحمه الله · الصوت من
         <a href="https://archive.org/details/yusr-shaarawy-audio-tafseer" target="_blank" rel="noopener">أرشيف الإنترنت</a>
         (مجموعة تفسير الشعراوي)، مرجع الفهرس <a href="https://elsharawy.com/" target="_blank" rel="noopener">ElSharawy.com</a>.
-        الحلقات تُبثّ كما هي دون إعادة استضافة.
+        الحلقات تُبثّ كما هي دون إعادة استضافة.<br>
+        السور التي لا توجد لها حلقات للشيخ الشعراوي: تفسير الشيخ مصطفى العدوي · الصوت من
+        <a href="https://archive.org/details/0732almozzamel" target="_blank" rel="noopener">أرشيف الإنترنت</a>
+        (تفسير القرآن الكريم كاملاً)، مرجع الفهرس <a href="https://way2quran.com/ar/tafsir/series/adawy-tafsir-complete" target="_blank" rel="noopener">way2quran</a>.
       </p>
     </section>
 
@@ -332,10 +345,10 @@ a{color:var(--accent);text-decoration:none}
 <audio id="audio" preload="metadata" playsinline></audio>
 
 <script src="./data.js"></script>
+<script src="./data-adawy.js"></script>
 <script>
 (function(){
 "use strict";
-const D = window.SHARAWY;
 const A = document.getElementById('audio');
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const num = n => String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]);
@@ -344,11 +357,44 @@ const hhmm = s => { s = Math.max(0, Math.floor(s||0)); const h = Math.floor(s/36
 const gb = b => { if (b >= 1e9) return num((b/1e9).toFixed(1)) + ' ج.ب'; if (b >= 1e6) return num(Math.round(b/1e6)) + ' م.ب'; return num(Math.round(b/1e3)) + ' ك.ب'; };
 const $ = id => document.getElementById(id);
 
+/* ---------- collections (one per scholar) ---------- */
+const COLLS = [];
+function addColl(raw, meta){
+  if (!raw || !raw.surahs || !raw.surahs.length) return;
+  raw.key = meta.key; raw.short = meta.short; raw.label = meta.label;
+  raw.role = meta.role; raw.note = meta.note || '';
+  COLLS.push(raw);
+}
+addColl(window.SHARAWY, {key:'sharawy', short:'الشعراوي', label:'خواطر الشيخ محمد متولي الشعراوي', role:'main'});
+addColl(window.ADAWY, {
+  key:'adawy', short:'العدوي', label:'تفسير الشيخ مصطفى العدوي', role:'gap',
+  note:'لا توجد تسجيلات صوتية للشيخ الشعراوي لهذه السورة في الأرشيف المتاح، فالتفسير هنا بصوت الشيخ مصطفى العدوي، وهو قسم منفصل عن حلقات الشعراوي.'
+});
+
 /* ---------- data index ---------- */
 const ALL = [];
 const BY_ID = {};
-const BY_SURAH = {};
-D.surahs.forEach(s => { BY_SURAH[s.n] = s; s.eps.forEach(e => { const it = {ep:e, s}; ALL.push(it); BY_ID[e.id] = it; }); });
+const SURAHS = [];
+const SMAP = {};
+function surahEntry(n, name, ayahs, rev){
+  let e = SMAP[n];
+  if (!e){ e = SMAP[n] = {n:n, name:name, ayahs:ayahs, rev:rev, groups:[]}; SURAHS.push(e); }
+  return e;
+}
+COLLS.forEach(c => c.surahs.forEach(s => {
+  const e = surahEntry(s.n, s.name, s.ayahs, s.rev);
+  e.groups.push({coll:c, surah:s});
+  s.eps.forEach((ep, i) => {
+    ep.base = c.base; ep.coll = c.key; ep.short = c.short; ep.ix = i + 1;
+    const it = {ep:ep, s:s, coll:c, ix:i + 1, count:s.eps.length};
+    ALL.push(it); BY_ID[ep.id] = it;
+  });
+}));
+SURAHS.sort((a,b) => a.n - b.n);
+ALL.sort((a,b) => (a.s.n - b.s.n) || (a.ix - b.ix));
+const MAIN_SURAHS = SURAHS.filter(e => e.groups.some(g => g.coll.role === 'main'));
+const GAP_SURAHS  = SURAHS.filter(e => !e.groups.some(g => g.coll.role === 'main'));
+const GAP_COLLS = COLLS.filter(c => c.role === 'gap');
 const TOTAL = ALL.length;
 const TOTAL_SEC = ALL.reduce((a,x) => a + x.ep.d, 0);
 
@@ -359,7 +405,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 
 const AUDIO_CACHE = 'sharawy-audio-v1';
 const state = {
-  view:'all', q:'', open:null, ep:null, surah:null,
+  view:'all', q:'', open:null, ep:null, surah:null, coll:null,
   favs:new Set(lsGet(K.fav, [])),
   saved:new Set(Object.keys(lsGet(K.dl, {}))),
   savedSize: lsGet(K.dl, {}),
@@ -368,7 +414,7 @@ const state = {
   downloading: new Map(), // id -> 0..1
   persist: false
 };
-const audioURL = ep => D.base + encodeURIComponent(ep.f);
+const audioURL = ep => ep.base + encodeURIComponent(ep.f);
 
 /* ---------- toast ---------- */
 let toastT;
@@ -388,7 +434,7 @@ const view = $('view');
 
 function epRow(it, opts){
   opts = opts || {};
-  const ep = it.ep, s = it.s;
+  const ep = it.ep, s = it.s, c = it.coll;
   const cur = state.ep && state.ep.id === ep.id;
   const li = document.createElement('li');
   li.className = 'row ep' + (cur ? ' current' : '') + (cur && !A.paused ? ' playing' : '');
@@ -397,8 +443,9 @@ function epRow(it, opts){
   const dlp = state.downloading.get(ep.id);
   li.innerHTML =
     '<button class="row-main" data-act="play" data-id="' + ep.id + '">' +
-      '<span class="num">' + (cur ? '<span class="eq"><i></i><i></i><i></i></span>' : num(ep.id.split('-')[1])) + '</span>' +
-      '<span class="name">' + (opts.showSurah ? '<span style="color:var(--muted);font-size:11.5px;display:block">' + s.name + '</span>' : '') + ep.t + '</span>' +
+      '<span class="num">' + (cur ? '<span class="eq"><i></i><i></i><i></i></span>' : num(it.ix)) + '</span>' +
+      '<span class="name">' + (opts.showSurah ? '<span style="color:var(--muted);font-size:11.5px;display:block">' + s.name + '</span>' : '') + ep.t +
+        '<span class="tag' + (c.role === 'gap' ? ' other' : '') + '">' + c.short + '</span></span>' +
       '<span class="dur">' + mmss(ep.d) + '</span>' +
     '</button>' +
     '<button class="iconbtn" data-act="fav" data-id="' + ep.id + '" aria-pressed="' + isFav + '" aria-label="مفضلة">' + (isFav ? '&#9829;' : '&#9825;') + '</button>' +
@@ -408,22 +455,31 @@ function epRow(it, opts){
   return li;
 }
 
-function surahRow(s){
+function surahRow(e){
+  const g = e.groups[0], s = g.surah, c = g.coll;
   const li = document.createElement('li');
-  const curS = state.ep && state.surah && state.surah.n === s.n;
+  const curS = state.ep && state.coll && state.coll.key === c.key && state.surah && state.surah.n === s.n;
   li.className = 'row' + (curS ? ' current' : '') + (curS && !A.paused ? ' playing' : '');
   const metaBits = [];
   if (s.n !== 0) metaBits.push(s.rev, num(s.ayahs) + ' آية');
-  const savedN = s.eps.filter(e => state.saved.has(e.id)).length;
+  const savedN = s.eps.filter(ep => state.saved.has(ep.id)).length;
   if (savedN) metaBits.push(num(savedN) + ' محفوظة');
   li.innerHTML =
     '<button class="row-main" data-act="open" data-n="' + s.n + '">' +
       '<span class="num">' + (s.n === 0 ? '★' : num(s.n)) + '</span>' +
-      '<span class="name">' + s.name + '<span class="meta">' + metaBits.join(' · ') + '</span></span>' +
+      '<span class="name">' + s.name +
+        '<span class="tag' + (c.role === 'gap' ? ' other' : '') + '">' + c.short + '</span>' +
+        '<span class="meta">' + metaBits.join(' · ') + '</span></span>' +
       (curS ? '<span class="eq"><i></i><i></i><i></i></span>' : '') +
       '<span class="count">' + num(s.eps.length) + ' حلقة</span>' +
     '</button>';
   return li;
+}
+
+function secHead(title, sub, who){
+  const h = document.createElement('div'); h.className = 'sec-head';
+  h.innerHTML = '<h3>' + title + '</h3>' + (who ? '<span class="who">' + who + '</span>' : '') + '<span>' + sub + '</span>';
+  return h;
 }
 
 function renderList(){
@@ -431,9 +487,8 @@ function renderList(){
   const q = state.q.trim();
 
   if (q){
-    const ql = q.toLowerCase();
-    const surahHits = D.surahs.filter(s => s.name.includes(q) || (s.n && num(s.n) === q));
-    const epHits = ALL.filter(it => it.ep.t.includes(q));
+    const surahHits = SURAHS.filter(e => e.name.includes(q) || (e.n && num(e.n) === q));
+    const epHits = ALL.filter(it => it.ep.t.includes(q) || it.coll.short.includes(q) || it.coll.sheikh.includes(q));
     if (!surahHits.length && !epHits.length){ view.innerHTML = '<p class="empty">لا نتائج لـ «' + q + '»</p>'; return; }
     if (surahHits.length){
       const h = document.createElement('p'); h.className = 'sec-title'; h.textContent = 'السور (' + num(surahHits.length) + ')'; view.appendChild(h);
@@ -467,28 +522,54 @@ function renderList(){
   }
 
   const ul = document.createElement('ul'); ul.className = 'list';
-  const main = D.surahs.filter(s => s.n !== 0);
-  const intro = D.surahs.find(s => s.n === 0);
+  const intro = MAIN_SURAHS.find(e => e.n === 0);
   if (intro) ul.appendChild(surahRow(intro));
-  main.forEach(s => ul.appendChild(surahRow(s)));
+  MAIN_SURAHS.filter(e => e.n !== 0).forEach(e => ul.appendChild(surahRow(e)));
   view.appendChild(ul);
+
+  if (GAP_SURAHS.length){
+    const gc = GAP_COLLS[0];
+    view.appendChild(secHead(gc ? gc.label : 'تفسير آخر', num(GAP_SURAHS.length) + ' سورة'));
+    const note = document.createElement('p'); note.className = 'sec-note';
+    note.innerHTML = '<b>هذه السور لا توجد لها حلقات صوتية للشيخ محمد متولي الشعراوي</b> في الأرشيف المتاح، فأُضيف تفسيرها بصوت ' +
+      (gc ? gc.sheikh : 'عالم آخر') + ' في قسم منفصل تماماً عن حلقات الشعراوي. وسم كل سورة وكل حلقة يوضّح صاحبها.';
+    view.appendChild(note);
+    const ul2 = document.createElement('ul'); ul2.className = 'list';
+    GAP_SURAHS.forEach(e => ul2.appendChild(surahRow(e)));
+    view.appendChild(ul2);
+  }
+
+  const tot = document.createElement('p'); tot.className = 'total';
+  tot.textContent = 'المجموع: ' + num(SURAHS.filter(e => e.n !== 0).length) + ' سورة · ' + num(TOTAL) + ' حلقة · ' + hhmm(TOTAL_SEC);
+  view.appendChild(tot);
 }
 
 function renderDetail(n, scroll){
-  const s = BY_SURAH[n];
-  if (!s){ state.open = null; renderList(); return; }
+  const e = SMAP[n];
+  if (!e){ state.open = null; renderList(); return; }
   state.open = n;
   view.innerHTML = '';
+  const epsN = e.groups.reduce((a,g) => a + g.surah.eps.length, 0);
+  const secs = e.groups.reduce((a,g) => a + g.surah.eps.reduce((x,ep) => x + ep.d, 0), 0);
   const head = document.createElement('div'); head.className = 'dhead';
   head.innerHTML =
     '<button class="back" data-act="back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>' +
-    '<div><h2>' + s.name + '</h2><div class="dmeta">' +
-      (s.n === 0 ? 'مقدمة الخواطر' : s.rev + ' · ' + num(s.ayahs) + ' آية') +
-      ' · ' + num(s.eps.length) + ' حلقة · ' + hhmm(s.eps.reduce((a,e)=>a+e.d,0)) + '</div></div>';
+    '<div><h2>' + e.name + '</h2><div class="dmeta">' +
+      (e.n === 0 ? 'مقدمة الخواطر' : e.rev + ' · ' + num(e.ayahs) + ' آية') +
+      ' · ' + num(epsN) + ' حلقة · ' + hhmm(secs) + '</div></div>';
   view.appendChild(head);
-  const ul = document.createElement('ul'); ul.className = 'list';
-  s.eps.forEach(ep => ul.appendChild(epRow({ep, s})));
-  view.appendChild(ul);
+
+  e.groups.forEach(g => {
+    const c = g.coll;
+    view.appendChild(secHead(c.label, num(g.surah.eps.length) + ' حلقة', c.short));
+    if (c.role === 'gap' && c.note){
+      const note = document.createElement('p'); note.className = 'sec-note'; note.textContent = c.note;
+      view.appendChild(note);
+    }
+    const ul = document.createElement('ul'); ul.className = 'list';
+    g.surah.eps.forEach(ep => ul.appendChild(epRow(BY_ID[ep.id])));
+    view.appendChild(ul);
+  });
   if (scroll) view.scrollIntoView({block:'start'});
 }
 
@@ -540,7 +621,7 @@ function setSrc(src){
 async function playEp(id, startAt){
   const it = BY_ID[id];
   if (!it) return;
-  state.ep = it.ep; state.surah = it.s;
+  state.ep = it.ep; state.surah = it.s; state.coll = it.coll;
   const url = audioURL(it.ep);
   let src = url, fresh = null;
   try {
@@ -563,17 +644,18 @@ function updateNowPlaying(){
   const it = state.ep ? BY_ID[state.ep.id] : null;
   if (!it) return;
   el.title.textContent = it.ep.t;
-  el.sub.textContent = 'سورة ' + it.s.name + ' · ' + (it.s.n === 0 ? 'مقدمة' : 'حلقة ' + num(it.ep.id.split('-')[1]) + ' من ' + num(it.s.eps.length));
+  el.sub.textContent = (it.s.n === 0 ? 'مقدمة الخواطر' : 'سورة ' + it.s.name) + ' · ' + it.coll.label +
+    (it.s.n === 0 ? '' : ' · حلقة ' + num(it.ix) + ' من ' + num(it.count));
   el.play.disabled = el.prev.disabled = el.next.disabled = el.back15.disabled = el.fwd15.disabled = el.fav.disabled = el.dl.disabled = false;
   el.fav.setAttribute('aria-pressed', state.favs.has(it.ep.id));
   el.fav.innerHTML = state.favs.has(it.ep.id) ? '&#9829;' : '&#9825;';
   updateDlBtn(it.ep);
-  document.title = it.ep.t + ' · ' + it.s.name + ' — خواطر الشعراوي';
+  document.title = it.ep.t + ' · ' + it.s.name + ' — ' + it.coll.short;
   if ('mediaSession' in navigator){
     navigator.mediaSession.metadata = new MediaMetadata({
       title: it.ep.t,
-      artist: D.sheikh,
-      album: 'خواطر سورة ' + it.s.name,
+      artist: it.coll.sheikh,
+      album: it.coll.label + ' · سورة ' + it.s.name,
       artwork: [
         {src:'./icon-192.png', sizes:'192x192', type:'image/png'},
         {src:'./icon-512.png', sizes:'512x512', type:'image/png'}
