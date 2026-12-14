@@ -1,11 +1,12 @@
 /* خواطر الشعراوي — خدمة العمل: هيكل التطبيق للعمل دون اتصال، والحلقات المحفوظة */
-const SHELL = 'sharawy-shell-v1';
+const SHELL = 'sharawy-shell-v2';
 const AUDIO = 'sharawy-audio-v1';
 const SHELL_URL = new URL('./index.html', self.location.href).href;
 const SHELL_ASSETS = [
   './',
   './index.html',
   './data.js',
+  './data-adawy.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
